@@ -1,4 +1,4 @@
-const CACHE = 'crystal-reactor-v7';
+const CACHE = 'crystal-reactor-v8';
 const ASSETS = [
   './',
   './index.html',
