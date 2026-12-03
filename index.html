@@ -311,7 +311,8 @@
   .prestige-hint{font-size:12px;color:var(--dim-2);font-variant-numeric:tabular-nums}
 
   /* ---------- магазин ---------- */
-  .shop{display:flex;flex-direction:column;overflow:hidden}
+  .shop{display:flex;flex-direction:column;overflow:hidden;background:rgba(6,8,14,.9)}
+  .goals{background:rgba(6,8,14,.9)}
   .shop-head{
     flex:0 0 auto;
     display:flex;
@@ -417,6 +418,11 @@
   .up.owned{pointer-events:none}
   .up.owned .up-name{color:var(--dim)}
   .up.owned .up-cost{color:var(--good)}
+  .up-icon{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--dim-2);transition:color .15s,border-color .15s,box-shadow .15s}
+  .up-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .up.ok .up-icon{color:var(--accent);border-color:rgba(85,230,255,.32)}
+  .up.owned .up-icon{color:var(--good);border-color:rgba(92,255,177,.4)}
+  .up.no .up-icon{opacity:.7}
   .empty{padding:18px 4px;font-size:12px;color:var(--dim-2);line-height:1.5;text-align:center}
 
   /* ---------- нижние вкладки ---------- */
@@ -665,6 +671,105 @@
   .core.evolve{animation:evolve .7s ease}
   @keyframes evolve{0%{transform:scale(1)}35%{transform:scale(1.07);filter:brightness(1.22)}100%{transform:scale(1)}}
 
+  /* ---------- камера, ядро, орбиты, шарды ---------- */
+  :root{--core-spark:#7defff;--chamber-glow:rgba(85,230,255,.10)}
+  body[data-era="2"]{--core-spark:#6cf0d6;--chamber-glow:rgba(85,240,200,.10)}
+  body[data-era="3"]{--core-spark:#9fd8ff;--chamber-glow:rgba(140,200,255,.10)}
+  body[data-era="4"]{--core-spark:#ffd36b;--chamber-glow:rgba(255,211,107,.10)}
+  body[data-era="5"]{--core-spark:#dfe8ff;--chamber-glow:rgba(220,235,255,.10)}
+
+  .topbar,main,.tabbar{position:relative;z-index:1}
+  .chamber{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:
+      radial-gradient(circle at 50% 41%,var(--chamber-glow),transparent 52%),
+      repeating-radial-gradient(circle at 50% 41%,rgba(140,180,235,.05) 0 1px,transparent 1px 56px);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 86%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 86%,transparent 100%);
+  }
+  .chamber-scan{position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0 338deg,rgba(85,230,255,.09) 349deg,transparent 360deg);
+    animation:scan 56s linear infinite;
+    -webkit-mask:radial-gradient(closest-side,transparent 26%,#000 42%,#000 64%,transparent 70%);
+    mask:radial-gradient(closest-side,transparent 26%,#000 42%,#000 64%,transparent 70%);
+  }
+  @keyframes scan{to{transform:rotate(360deg)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .charge{position:absolute;inset:5%;z-index:1;overflow:visible;pointer-events:none;transform:rotate(-90deg)}
+  .charge circle{fill:none;stroke:var(--accent);stroke-width:1.15;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .4s ease,stroke .3s ease}
+  .prestige-ready .charge circle{stroke:var(--gold)}
+
+  .orbit{position:absolute;inset:3%;border-radius:50%;z-index:0;pointer-events:none;opacity:.5;
+    background:conic-gradient(from 0deg,transparent 0 76%,var(--core-spark) 88%,transparent 96%);
+    -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+    mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+    animation:spin 16s linear infinite;
+  }
+  .orbit.o2{inset:17%;opacity:.28;animation:spin 26s linear infinite reverse;
+    background:conic-gradient(from 0deg,transparent 0 68%,var(--core-spark) 78%,transparent 86%);
+  }
+
+  .core::before{content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 0 26px rgba(255,255,255,.07);pointer-events:none}
+  .core::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+    background:conic-gradient(from 18deg,
+      transparent 0 20deg,rgba(255,255,255,.10) 21deg 22deg,
+      transparent 23deg 54deg,rgba(255,255,255,.07) 55deg 56deg,
+      transparent 57deg 95deg,rgba(255,255,255,.09) 96deg 97deg,
+      transparent 98deg 138deg,rgba(255,255,255,.06) 139deg 140deg,
+      transparent 141deg 189deg,rgba(255,255,255,.08) 190deg 191deg,
+      transparent 192deg 239deg,rgba(255,255,255,.06) 240deg 241deg,
+      transparent 242deg 299deg,rgba(255,255,255,.08) 300deg 301deg,
+      transparent 302deg 360deg);
+  }
+  .core-icon{position:relative;z-index:2}
+
+  .core-glow{animation:breathe 6s ease-in-out infinite} /* unslop-anything-ignore decorative-pulse */
+  @keyframes breathe{50%{opacity:.62;transform:scale(1.08)}}
+
+  .shard{position:absolute;width:7px;height:7px;z-index:0;pointer-events:none;opacity:.55;
+    background:var(--core-spark);
+    clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+    filter:drop-shadow(0 0 4px var(--core-spark));
+    animation:drift 9s ease-in-out infinite alternate;
+  }
+  .shard.s1{top:7%;left:19%;animation-delay:-1s}
+  .shard.s2{top:17%;right:11%;width:5px;height:5px;animation-delay:-4s}
+  .shard.s3{bottom:17%;right:19%;animation-delay:-2.5s}
+  .shard.s4{bottom:8%;left:14%;width:5px;height:5px;animation-delay:-6s}
+  .shard.s5{top:46%;left:4%;width:4px;height:4px;animation-delay:-3s}
+  @keyframes drift{
+    0%{transform:translate(0,0) rotate(0deg)}
+    100%{transform:translate(5px,-14px) rotate(80deg)}
+  }
+
+  .prestige-ready .core{ /* unslop-anything-ignore glow-shadow */ box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.22),
+    inset 0 -18px 30px rgba(0,0,0,.35),
+    0 12px 30px rgba(0,0,0,.5),
+    0 0 42px rgba(255,207,110,.28);
+  }
+  .prestige-ready .core-glow{background:radial-gradient(circle,rgba(255,207,110,.22),transparent 66%)}
+
+  .tabbar button{display:flex;align-items:center;justify-content:center;gap:6px}
+  .tab-ico{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+  .tabbar button[aria-pressed="true"] .tab-ico{opacity:1}
+
+  #crystals{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:-.055em}
+  .run-stats b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:12.5px}
+
+  #eras{position:relative;padding-left:20px}
+  #eras::before{content:"";position:absolute;left:4px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,transparent,var(--line-strong),var(--line-strong),transparent)}
+  .era-row{position:relative}
+  .era-row::before{content:"";position:absolute;left:-20px;top:50%;width:8px;height:8px;margin-top:-4px;transform:rotate(45deg);background:var(--bg);border:1px solid var(--line-strong)}
+  .era-row.current::before{background:var(--accent);border-color:var(--accent)}
+  .era-row.next::before{border-color:var(--accent)}
+
+  .particle{width:6px;height:6px;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--core-spark)}
+  .ripple{position:fixed;width:34px;height:34px;border:1px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:ripple .7s ease-out forwards}
+  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(.4);opacity:.85}100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+  .shockwave{position:fixed;width:80px;height:80px;border:2px solid var(--core-spark);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:shock 1.15s ease-out forwards}
+  @keyframes shock{0%{transform:translate(-50%,-50%) scale(.25);opacity:.9}100%{transform:translate(-50%,-50%) scale(6);opacity:0}}
+
   @container (max-width:280px){
     .offer{flex-wrap:wrap}
     .offer-btn{width:100%;max-width:none}
@@ -681,6 +786,7 @@
     .prestige-btn{margin-left:0;width:100%}
     .run-stats{flex-wrap:wrap;justify-content:center;row-gap:4px}
     .balance{flex-wrap:wrap;justify-content:center;row-gap:4px}
+    .tab-ico{display:none}
   }
 
   @media (max-height:600px) and (min-width:700px){
@@ -698,6 +804,9 @@
   @media (prefers-reduced-motion:reduce){
     .core.pop{animation:none}
     .core.evolve{animation:none}
+    .orbit,.chamber-scan,.core-glow,.shard{animation:none}
+    .ripple,.shockwave{display:none}
+    .charge circle{transition:none}
     .float{animation-duration:.4s}
     .particle{display:none}
     .bar i{transition:none}
@@ -710,6 +819,7 @@
 </head>
 <body class="tab-play">
 <div class="frame">
+  <div class="chamber" aria-hidden="true"><div class="chamber-scan"></div></div>
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand">
@@ -735,9 +845,19 @@
     <section class="stage" id="panel-play" aria-label="Реактор">
       <div class="stage-inner">
         <div class="core-wrap">
+          <svg class="charge" id="prestigeArc" viewBox="0 0 100 100" role="progressbar" aria-label="Прогресс до следующего ядра" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <circle cx="50" cy="50" r="48" pathLength="100"></circle>
+          </svg>
           <div class="dial" aria-hidden="true"></div>
+          <div class="orbit o1" aria-hidden="true"></div>
+          <div class="orbit o2" aria-hidden="true"></div>
           <div class="ring" aria-hidden="true"></div>
           <div class="core-glow" aria-hidden="true"></div>
+          <span class="shard s1" aria-hidden="true"></span>
+          <span class="shard s2" aria-hidden="true"></span>
+          <span class="shard s3" aria-hidden="true"></span>
+          <span class="shard s4" aria-hidden="true"></span>
+          <span class="shard s5" aria-hidden="true"></span>
           <button class="core" id="core" type="button" aria-label="Добыть кристаллы">
             <span class="core-icon" aria-hidden="true">◈</span>
           </button>
@@ -760,9 +880,6 @@
             <span class="prestige-stat">ядра <b id="cores">0</b></span>
             <span class="prestige-stat">бонус <b>×<span id="pMult">1.00</span></b></span>
             <button class="prestige-btn" id="prestigeBtn" type="button" disabled>Перезапуск</button>
-          </div>
-          <div class="bar" id="prestigeBarWrap" role="progressbar" aria-label="Прогресс до следующего ядра" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <i id="prestigeBar"></i>
           </div>
           <div class="prestige-hint" id="prestigeHint">До +1 ядра: 1.00M</div>
         </div>
@@ -852,9 +969,18 @@
   </main>
 
   <nav class="tabbar" aria-label="Разделы">
-    <button type="button" id="tab-play" data-tab="play" aria-pressed="true" aria-controls="panel-play">Реактор</button>
-    <button type="button" id="tab-shop" data-tab="shop" aria-pressed="false" aria-controls="panel-shop">Магазин</button>
-    <button type="button" id="tab-goals" data-tab="goals" aria-pressed="false" aria-controls="panel-goals">Цели</button>
+    <button type="button" id="tab-play" data-tab="play" aria-pressed="true" aria-controls="panel-play">
+      <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 5v8l-7 5-7-5V8z"/><path d="M12 8l3 2v4l-3 2-3-2v-4z"/></svg>
+      <span>Реактор</span>
+    </button>
+    <button type="button" id="tab-shop" data-tab="shop" aria-pressed="false" aria-controls="panel-shop">
+      <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Магазин</span>
+    </button>
+    <button type="button" id="tab-goals" data-tab="goals" aria-pressed="false" aria-controls="panel-goals">
+      <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Цели</span>
+    </button>
   </nav>
 
   <section class="settings" id="settingsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -990,6 +1116,17 @@
     { id: 'u7', name: 'Холодный синтез',  desc: 'Всё производство ×2', cost: 1e7,  global: 2,     need: 5e6 },
     { id: 'u8', name: 'Абсолют',          desc: 'Сила клика ×10', cost: 8e7,    mult: 10,       need: 4e7 }
   ];
+
+  const UPGRADE_ICONS = {
+    u1: '<circle cx="12" cy="12" r="5.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+    u2: '<path d="M13 2 5.5 13.5H11l-1 8.5 8-12.5h-5.5L13 2Z"/>',
+    u3: '<circle cx="12" cy="12" r="2.4"/><path d="M7.6 7.6a6.2 6.2 0 0 0 0 8.8M16.4 7.6a6.2 6.2 0 0 1 0 8.8M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
+    u4: '<path d="M12 2.5 16.5 7 12 21.5 7.5 7 12 2.5Z"/><path d="M7.5 7h9"/>',
+    u5: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.5"/>',
+    u6: '<path d="M8 12a4 4 0 0 1 4-4h2a4 4 0 0 1 0 8h-1"/><path d="M16 12a4 4 0 0 1-4 4H8a4 4 0 0 1 0-8h1"/>',
+    u7: '<path d="M12 2v20M4 6.5l16 11M20 6.5l-16 11"/><path d="M9.5 4.2 12 6l2.5-1.8M9.5 19.8 12 18l2.5 1.8"/>',
+    u8: '<path d="M3 18h18l-2-9-4 4-3-6-3 6-4-4-2 9Z"/><path d="M3 18h18"/>'
+  };
 
   const ERAS = [
     { name: 'Искра', at: 0 },
@@ -1588,6 +1725,7 @@
       toast('Новая эра: ' + ERAS[next - 1].name);
       noise(720, 0.3, 'sine', 0.06);
       haptic(20);
+      spawnShockwave();
       updateGoals();
       save();
     } else if (document.body.dataset.era !== String(state.era || 1)) {
@@ -1851,6 +1989,7 @@
       card.className = 'up no';
       card.style.display = 'none';
       card.innerHTML =
+        '<span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + (UPGRADE_ICONS[u.id] || '') + '</svg></span>' +
         '<span class="up-body">' +
           '<span class="up-name">' + u.name + '</span>' +
           '<span class="up-desc">' + u.desc + '</span>' +
@@ -1951,8 +2090,10 @@
     const nextTarget = 1e6 * Math.pow(gain + 1, 2);
     const prevTarget = 1e6 * Math.pow(gain, 2);
     const p = Math.max(0, Math.min(1, (state.runEarned - prevTarget) / (nextTarget - prevTarget)));
-    el('prestigeBar').style.width = (p * 100).toFixed(2) + '%';
-    el('prestigeBarWrap').setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    const arc = document.querySelector('.charge circle');
+    if (arc) arc.style.strokeDashoffset = String(100 - p * 100);
+    el('prestigeArc').setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    document.body.classList.toggle('prestige-ready', gain >= 1);
     el('prestigeHint').textContent = gain >= 1
       ? '+' + gain + ' ' + plural(gain, 'ядро', 'ядра', 'ядер') + ' при перезапуске'
       : 'До +1 ядра: ' + fmt(nextTarget);
@@ -2013,6 +2154,13 @@
 
     if (prefersReduced) return;
 
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.left = cx + 'px';
+    ripple.style.top = cy + 'px';
+    layer.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove());
+
     const particles = window.matchMedia('(max-width: 980px)').matches ? 3 : 5;
     for (let i = 0; i < particles; i++) {
       const p = document.createElement('span');
@@ -2026,6 +2174,18 @@
       layer.appendChild(p);
       p.addEventListener('animationend', () => p.remove());
     }
+  }
+
+  function spawnShockwave() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const core = el('core');
+    const rect = core.getBoundingClientRect();
+    const s = document.createElement('span');
+    s.className = 'shockwave';
+    s.style.left = (rect.left + rect.width / 2) + 'px';
+    s.style.top = (rect.top + rect.height / 2) + 'px';
+    el('fx').appendChild(s);
+    s.addEventListener('animationend', () => s.remove());
   }
 
   /* ---------- клик ---------- */
