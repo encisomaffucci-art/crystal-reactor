@@ -418,8 +418,8 @@
   .up.owned{pointer-events:none}
   .up.owned .up-name{color:var(--dim)}
   .up.owned .up-cost{color:var(--good)}
-  .up-icon{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--dim-2);transition:color .15s,border-color .15s,box-shadow .15s}
-  .up-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .up-icon{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--dim-2);transition:color .15s,border-color .15s,box-shadow .15s}
+  .up-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .up.ok .up-icon{color:var(--accent);border-color:rgba(85,230,255,.32)}
   .up.owned .up-icon{color:var(--good);border-color:rgba(92,255,177,.4)}
   .up.no .up-icon{opacity:.7}
@@ -737,6 +737,11 @@
   .shard.s3{bottom:17%;right:19%;animation-delay:-2.5s}
   .shard.s4{bottom:8%;left:14%;width:5px;height:5px;animation-delay:-6s}
   .shard.s5{top:46%;left:4%;width:4px;height:4px;animation-delay:-3s}
+
+  .modules{position:absolute;inset:10%;z-index:1;pointer-events:none}
+  .modules i{position:absolute;inset:0;transform:rotate(calc(45deg * var(--i)))}
+  .modules i::before{content:"";position:absolute;left:50%;top:0;width:5px;height:5px;margin-left:-2.5px;background:rgba(150,175,220,.18);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(calc(-45deg * var(--i)));transition:background-color .2s,width .2s,height .2s,margin .2s}
+  .modules i.on::before{width:8px;height:8px;margin-left:-4px;background:var(--core-spark)}
   @keyframes drift{
     0%{transform:translate(0,0) rotate(0deg)}
     100%{transform:translate(5px,-14px) rotate(80deg)}
@@ -858,6 +863,16 @@
           <span class="shard s3" aria-hidden="true"></span>
           <span class="shard s4" aria-hidden="true"></span>
           <span class="shard s5" aria-hidden="true"></span>
+          <div class="modules" id="modules" aria-hidden="true">
+            <i data-up="u1" style="--i:0"></i>
+            <i data-up="u2" style="--i:1"></i>
+            <i data-up="u3" style="--i:2"></i>
+            <i data-up="u4" style="--i:3"></i>
+            <i data-up="u5" style="--i:4"></i>
+            <i data-up="u6" style="--i:5"></i>
+            <i data-up="u7" style="--i:6"></i>
+            <i data-up="u8" style="--i:7"></i>
+          </div>
           <button class="core" id="core" type="button" aria-label="Добыть кристаллы">
             <span class="core-icon" aria-hidden="true">◈</span>
           </button>
@@ -2083,6 +2098,12 @@
     el('upsEmpty').style.display = anyVisible ? 'none' : '';
   }
 
+  function updateModules() {
+    document.querySelectorAll('#modules i').forEach((node) => {
+      node.classList.toggle('on', !!state.ups[node.dataset.up]);
+    });
+  }
+
   function updatePrestige() {
     const gain = coresFromRun();
     const btn = el('prestigeBtn');
@@ -2124,6 +2145,7 @@
 
     updateGens();
     updateUps();
+    updateModules();
     updatePrestige();
 
     if (document.body.classList.contains('tab-goals') && performance.now() - lastGoalsUI > 250) {
