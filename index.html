@@ -1523,10 +1523,10 @@
     { id: 'boost',   name: 'Импульс',          desc: '+5 минут к бусту ×2 за уровень', max: 2, costs: [2, 5] },
     { id: 'slot',    name: 'Диспетчер',        desc: '+1 слот контракта', max: 2, costs: [3, 8] },
     { id: 'start',   name: 'Стартовый модуль', desc: 'Начинать забег с 1 дроном за уровень', max: 2, costs: [4, 10] },
-    { id: 'over',    name: 'Перегрузка',       desc: '+10% ко всему производству за уровень', max: 5, costs: [10, 25, 60, 140, 300] },
-    { id: 'lens',    name: 'Фокусировка',      desc: '+15% к силе клика за уровень', max: 5, costs: [8, 20, 50, 120, 260] },
-    { id: 'deep',    name: 'Глубокий офлайн',  desc: '+1 ч к офлайн-лимиту за уровень', max: 4, costs: [12, 30, 70, 160] },
-    { id: 'bank',    name: 'Стартовый капитал', desc: 'Начинать забег с 1M кристаллов за уровень', max: 5, costs: [15, 35, 80, 180, 400] }
+    { id: 'over',    name: 'Перегрузка',       desc: '+10% ко всему производству за уровень', max: 10, costs: [10, 25, 60, 140, 300, 600, 1200, 2500, 5000, 10000] },
+    { id: 'lens',    name: 'Фокусировка',      desc: '+15% к силе клика за уровень', max: 10, costs: [8, 20, 50, 120, 260, 520, 1000, 2100, 4200, 8400] },
+    { id: 'deep',    name: 'Глубокий офлайн',  desc: '+1 ч к офлайн-лимиту за уровень', max: 8, costs: [12, 30, 70, 160, 360, 800, 1700, 3600] },
+    { id: 'bank',    name: 'Стартовый капитал', desc: 'Начинать забег с 1M кристаллов за уровень', max: 10, costs: [15, 35, 80, 180, 400, 850, 1800, 3800, 8000, 16000] }
   ];
 
   const ACHIEVEMENTS = [
@@ -1744,7 +1744,10 @@
   }
 
   function prestigeMult() {
-    return 1 + CORE_BONUS * (state.coresEarned || 0) * (1 + 0.01 * resLvl('core2'));
+    const c = Math.max(0, state.coresEarned || 0);
+    const cap = 100;
+    const units = Math.min(c, cap) + 20 * Math.log10(1 + Math.max(0, c - cap));
+    return 1 + CORE_BONUS * units * (1 + 0.01 * resLvl('core2'));
   }
 
   function eraMult() {
