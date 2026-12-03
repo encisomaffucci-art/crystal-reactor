@@ -2149,9 +2149,9 @@
         dailyBtn.textContent = 'Забрать'; dailyBtn.disabled = false;
       }
     }
-    boostBtn.setAttribute('aria-label', boostBtn.disabled ? boostBtn.textContent : 'Смотреть рекламу: ×2 к доходу');
-    coreBtn.setAttribute('aria-label', coreBtn.disabled ? coreBtn.textContent : 'Смотреть рекламу: +1 ядро');
-    dailyBtn.setAttribute('aria-label', dailyBtn.disabled ? dailyBtn.textContent : 'Забрать импульс дня');
+    boostBtn.setAttribute('aria-label', boostBtn.disabled ? '×2 к доходу: ' + boostBtn.textContent.toLowerCase() : 'Смотреть рекламу: ×2 к доходу');
+    coreBtn.setAttribute('aria-label', coreBtn.disabled ? 'Ядро дня: ' + coreBtn.textContent.toLowerCase() : 'Смотреть рекламу: +1 ядро');
+    dailyBtn.setAttribute('aria-label', dailyBtn.disabled ? 'Импульс дня: ' + dailyBtn.textContent.toLowerCase() : 'Забрать импульс дня');
 
     for (const t of TREE) {
       const lvl = treeLvl(t.id);
